@@ -32,18 +32,9 @@ uv run ansible-playbook -i hosts local.yml --tags <tag> --check --diff
 playbook to the Mac they run on (there is no VM), replacing files such as `~/.zshrc` and changing global git config.
 Use `--check --diff` to show what a change would do. CI runs the full Molecule test on a fresh macOS runner.
 
-## Layout
+## File Notes
 
-```text
-local.yml                  # Playbook: base, homebrew, terminal, vscode, docker, fastfetch, atuin, zsh, git, keyboard
-roles/<role>/defaults/     # Settings and package lists
-roles/<role>/files/        # Config files copied to the Mac
-roles/<role>/tasks/        # Tasks
-group_vars/local.yml       # Per-machine overrides
-molecule/default/          # Molecule scenario for the whole playbook (verify.yml holds the checks)
-tests/                     # bats tests for bootstrap.sh, pytest tests for custom modules
-.github/workflows/         # lint.yml, linting.yml (shell and Markdown), molecule.yml, bootstrap.yml, python-tests.yml
-```
+- `group_vars/local.yml` holds the overrides of the role defaults for one Mac.
 
 ## Conventions
 
