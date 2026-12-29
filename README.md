@@ -70,7 +70,7 @@ brew install uv
 # Install Python 3.14 and Ansible into .venv (from uv.lock)
 uv sync --no-dev
 
-# Install Ansible Galaxy collections
+# Install the Ansible collections from GitHub
 uv run --no-dev ansible-galaxy collection install -r collections/requirements.yml
 
 # Run the playbook
@@ -170,7 +170,7 @@ mac-config/
 ├── .yamllint                   # YAML linting config
 ├── .pre-commit-config.yaml     # Pre-commit hooks
 ├── collections/
-│   └── requirements.yml        # Galaxy collection requirements
+│   └── requirements.yml        # Ansible collections, pinned to commits
 ├── group_vars/
 │   └── local.yml               # Overrides for this machine
 ├── roles/
@@ -426,7 +426,7 @@ Install Ansible plus the testing and linting tools (the `dev` dependency group) 
 # Install Python 3.14 and all dependencies, including dev tools
 uv sync
 
-# Install Galaxy collections
+# Install the Ansible collections from GitHub
 uv run ansible-galaxy collection install -r collections/requirements.yml
 ```
 

@@ -1,5 +1,13 @@
 ---
-# Ansible Galaxy collection requirements
+# Install the collections from GitHub at an exact commit, not from Ansible Galaxy.
+# Git verifies the content against the commit SHA. A version pin does not detect
+# a release that somebody replaced on Galaxy.
 collections:
-  - name: community.general
-    version: ">=13.3.0"
+  - name: https://github.com/ansible-collections/community.general.git
+    type: git
+    version: cc761228a823927e5e9e85a6d8b0683aa0269ddd  # 14.1.0
+  # community.general needs this collection. Without this entry, ansible-galaxy
+  # gets it from Galaxy.
+  - name: https://github.com/ansible-collections/community.library_inventory_filtering.git
+    type: git
+    version: 5f70dd8678885157cb186e8b64382a30cab3e12f  # 1.1.5

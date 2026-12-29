@@ -181,7 +181,7 @@ uv sync --locked --no-dev
 success "Python and Ansible installed in .venv"
 footer
 
-header "Step 4: Installing Ansible Galaxy collections"
+header "Step 4: Installing Ansible collections"
 uv run --no-dev ansible-galaxy collection install -r collections/requirements.yml
 success "Collections installed"
 footer

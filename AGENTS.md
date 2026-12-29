@@ -7,7 +7,7 @@ VS Code, Docker Desktop, fastfetch, zsh with zimfw, atuin, shared git settings a
 ## Commands
 
 ```bash
-# Install Python, Ansible and dev tools into .venv, then Galaxy collections
+# Install Python, Ansible and dev tools into .venv, then the Ansible collections
 uv sync
 uv run ansible-galaxy collection install -r collections/requirements.yml
 
@@ -53,6 +53,10 @@ Use `--check --diff` to show what a change would do. CI runs the full Molecule t
 - **Custom modules** go in `roles/<role>/library/`, only when no module or Galaxy collection does the job. Add the
   directory to `pythonpath` in `pyproject.toml` and unit tests in `tests/test_<module>.py`. Python is linted and
   formatted with ruff (pre-commit hooks).
+- **Install collections from GitHub at an exact commit**, not from Ansible Galaxy (`collections/requirements.yml`). A
+  version pin does not detect a release that somebody replaced on Galaxy. Dependabot does not update these commits. To
+  upgrade, get the commit of the release tag, and change the SHA and the version comment. If a collection has a new
+  dependency, add an entry for it. Without the entry, `ansible-galaxy` gets it from Galaxy.
 - **Use FQCN** for all modules (`ansible.builtin.copy`, `community.general.homebrew`).
 - **Every new role** gets a tag in `local.yml`, checks in `molecule/default/verify.yml`, and a section in `README.md`.
   Verify tasks that run commands need `changed_when: false`. Markdown headings must be unique (markdownlint MD024).

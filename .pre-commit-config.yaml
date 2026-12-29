@@ -55,7 +55,9 @@ repos:
         types: [yaml]
       - id: ansible-lint
         name: ansible-lint
-        entry: uv run --frozen ansible-lint
+        # Without --offline, ansible-lint clones the collections. In a worktree,
+        # git commit sets GIT_DIR, and that clone then damages the index.
+        entry: uv run --frozen ansible-lint --offline
         language: system
         pass_filenames: false
         always_run: true
